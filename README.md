@@ -34,7 +34,7 @@ java -jar incident-lint.jar src/main/java other-module/src
 
 Exit code: `0` = clean, `1` = findings (fails your CI build), `2` = error.
 
-Build from source: `./mvnw package` (or `mvn package`), which produces `target/incident-lint-0.1.0.jar`.
+Build from source with Maven 3.9+: `mvn package`, which produces `target/incident-lint-0.1.0.jar`.
 
 ## Tested on real code
 
