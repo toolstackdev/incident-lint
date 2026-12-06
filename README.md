@@ -4,6 +4,8 @@
 
 Each rule matches a real incident from the ToolStack channel, so every finding links to the story, a runnable repro and the fix.
 
+> 📬 **Free PDF: 10 production incident questions senior backend interviews ask**, with answers, plus one real incident every Friday. [Get it here](https://toolstack-2.kit.com/c4a393f050)
+
 ```text
 $ java -jar incident-lint.jar src/main/java
 src/main/java/dev/toolstack/refund/BuggyOrderService.java:18  [TX001]
