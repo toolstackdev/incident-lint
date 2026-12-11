@@ -4,7 +4,10 @@ import com.github.javaparser.JavaParser;
 import com.github.javaparser.ParseResult;
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.ast.CompilationUnit;
+import dev.toolstack.incidentlint.rules.CacheStampedeRule;
+import dev.toolstack.incidentlint.rules.CheckThenActRule;
 import dev.toolstack.incidentlint.rules.TransactionalProxyRule;
+import dev.toolstack.incidentlint.rules.VirtualThreadPinningRule;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -22,7 +25,8 @@ import java.util.stream.Stream;
  */
 public final class IncidentLint {
 
-    public static final List<Rule> RULES = List.of(new TransactionalProxyRule());
+    public static final List<Rule> RULES = List.of(new TransactionalProxyRule(), new VirtualThreadPinningRule(),
+            new CheckThenActRule(), new CacheStampedeRule());
 
     private final JavaParser parser = new JavaParser(
             new ParserConfiguration().setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21));

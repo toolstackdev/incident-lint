@@ -21,9 +21,11 @@ incident-lint: 1 finding(s)
 |---|---|---|
 | **TX001** | A method calls a `@Transactional` method on `this`, skipping the Spring proxy. No transaction starts, or `REQUIRES_NEW` is silently ignored. | #003 |
 | **TX002** | `@Transactional` on a `private`, `static` or `final` method, which the proxy can't intercept. | #003 |
-| *coming* | Blocking I/O inside `synchronized` on virtual threads (pinning) | #004 |
-| *coming* | Check-then-act writes and cleanup that deletes live state | #005 |
-| *coming* | Cache lookups with no stampede protection | #006 |
+| **VT001** | A blocking call (sleep, HTTP, JDBC, file I/O, blocking queue, `Future.get`) inside a `synchronized` method or block. On Java 21-23 a blocked virtual thread pins its carrier thread, and enough of them freeze the app. Java 24 removes the pinning. | #004 |
+| **RC001** | Check-then-act on shared state: an `Atomic*` value is read, tested, then blindly `set()`; or a `ConcurrentMap` is checked with `containsKey` / `get() == null`, then `put()`. | #005 |
+| **CS001** | A cache miss that loads from a slow source and stores the result with no single-flight, lock or `computeIfAbsent`: every concurrent request runs the load when a popular key expires. | #006 |
+
+Limits: RC001 does not detect cleanup code that deletes live state (the other half of #005): review that by hand. CS001 only looks at maps and classes whose name contains "cache". All rules read one file at a time and report only shapes they can be confident about; the new rules were tested against the incident repros and 74 files of real code, not yet on the large projects below.
 
 ## Run it
 
